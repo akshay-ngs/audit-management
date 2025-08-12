@@ -12,11 +12,14 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/assessment-types")
-@RequiredArgsConstructor
 public class AssessmentTypeController {
     
     private final AssessmentTypeService assessmentTypeService;
-    
+
+    public AssessmentTypeController(AssessmentTypeService assessmentTypeService) {
+        this.assessmentTypeService = assessmentTypeService;
+    }
+
     @PostMapping
     public ResponseEntity<AssessmentTypeResponse> createAssessmentType(@RequestBody AssessmentTypeRequest request) {
         AssessmentTypeResponse response = assessmentTypeService.createAssessmentType(request);

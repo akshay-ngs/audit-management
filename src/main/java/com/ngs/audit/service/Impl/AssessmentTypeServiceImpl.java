@@ -14,11 +14,14 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class AssessmentTypeServiceImpl implements AssessmentTypeService {
     
     private final AssessmentTypeRepository assessmentTypeRepository;
-    
+
+    public AssessmentTypeServiceImpl(AssessmentTypeRepository assessmentTypeRepository) {
+        this.assessmentTypeRepository = assessmentTypeRepository;
+    }
+
     @Override
     public AssessmentTypeResponse createAssessmentType(AssessmentTypeRequest request) {
         if (assessmentTypeRepository.existsByTypeName(request.getTypeName())) {

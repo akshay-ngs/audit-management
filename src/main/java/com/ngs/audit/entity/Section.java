@@ -31,10 +31,6 @@ public class Section {
     @Column(name = "section_description", columnDefinition = "TEXT")
     private String sectionDescription;
     
-    
-    @Column(name = "sequence_order")
-    private Integer sequenceOrder = 1;
-    
     @CreationTimestamp
     @Column(name = "created_at")
     private LocalDateTime createdAt;

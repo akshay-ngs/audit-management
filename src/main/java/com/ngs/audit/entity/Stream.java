@@ -31,9 +31,6 @@ public class Stream {
     @Column(name = "stream_description", columnDefinition = "TEXT")
     private String streamDescription;
     
-    @Column(name = "sequence_order")
-    private Integer sequenceOrder = 1;
-    
     @CreationTimestamp
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -44,5 +41,5 @@ public class Stream {
     
     // Relationships
     @OneToMany(mappedBy = "stream", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Level> levels;
+    private List<Question> questions;
 }

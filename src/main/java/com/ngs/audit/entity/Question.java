@@ -23,28 +23,20 @@ public class Question {
     private Long id;
     
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "level_id", nullable = false)
-    private Level level;
+    @JoinColumn(name = "stream_id", nullable = false)
+    private Stream stream;
     
     @Column(name = "question_text", nullable = false, columnDefinition = "TEXT")
     private String questionText;
     
-    @Enumerated(EnumType.STRING)
-    
-    @Column(name = "question_type", length = 50)
-    private QuestionType questionType = QuestionType.MULTIPLE_CHOICE;
-    
     @Column(name = "max_marks", nullable = false, precision = 5, scale = 2)
     private BigDecimal maxMarks;
-    
-    
-    @Column(name = "sequence_order")
-    private Integer sequenceOrder = 1;
-    
+
+    private String level;
+
     @CreationTimestamp
     @Column(name = "created_at")
     private LocalDateTime createdAt;
-    
     
     @Column(name = "is_active")
     private Boolean isActive = true;
@@ -55,9 +47,4 @@ public class Question {
     
     @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<AuditAnswer> auditAnswers;
-    
-    // Enum for question types
-    public enum QuestionType {
-        MULTIPLE_CHOICE, TEXT, NUMERIC, YES_NO
-    }
 }

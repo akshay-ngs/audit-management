@@ -31,9 +31,6 @@ public class Subsection {
     @Column(name = "subsection_description", columnDefinition = "TEXT")
     private String subsectionDescription;
     
-    @Column(name = "sequence_order")
-    private Integer sequenceOrder = 1;
-    
     @CreationTimestamp
     @Column(name = "created_at")
     private LocalDateTime createdAt;
