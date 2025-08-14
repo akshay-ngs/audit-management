@@ -11,6 +11,7 @@ public class QuestionResponse {
     private Long streamId;
     private String streamName;
     private String questionText;
+    private String info;
     private BigDecimal maxMarks;
     private String level;
     private LocalDateTime createdAt;

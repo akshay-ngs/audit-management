@@ -1,9 +1,9 @@
 package com.ngs.audit.controller;
 
 import com.ngs.audit.dto.request.AssessmentTypeRequest;
+import com.ngs.audit.dto.response.AssessmentStructureResponse;
 import com.ngs.audit.dto.response.AssessmentTypeResponse;
 import com.ngs.audit.service.AssessmentTypeService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -57,4 +57,11 @@ public class AssessmentTypeController {
         assessmentTypeService.deleteAssessmentType(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/{id}/structure")
+    public ResponseEntity<AssessmentStructureResponse> getAssessmentStructureById(@PathVariable Long id) {
+        AssessmentStructureResponse response = assessmentTypeService.getAssessmentStructureById(id);
+        return ResponseEntity.ok(response);
+    }
+
 }

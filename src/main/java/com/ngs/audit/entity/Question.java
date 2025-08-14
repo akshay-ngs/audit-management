@@ -28,6 +28,9 @@ public class Question {
     
     @Column(name = "question_text", nullable = false, columnDefinition = "TEXT")
     private String questionText;
+
+    @Column(name = "info", columnDefinition = "TEXT")
+    private String info;
     
     @Column(name = "max_marks", nullable = false, precision = 5, scale = 2)
     private BigDecimal maxMarks;

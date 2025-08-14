@@ -67,6 +67,7 @@ public class QuestionServiceImpl implements QuestionService {
         response.setStreamId(question.getStream().getId());
         response.setStreamName(question.getStream().getStreamName());
         response.setQuestionText(question.getQuestionText());
+        response.setInfo(question.getInfo());
         response.setMaxMarks(question.getMaxMarks());
         response.setLevel(question.getLevel());
         response.setCreatedAt(question.getCreatedAt());
