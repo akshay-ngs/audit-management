@@ -39,9 +39,9 @@ public class AuditContributor {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
     
-    // Relationships
-    @OneToMany(mappedBy = "contributor", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<AuditAnswer> auditAnswers;
+//    // Relationships
+//    @OneToMany(mappedBy = "contributor", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+//    private List<AuditAnswer> auditAnswers;
     
     // Enum for contributor roles
     public enum ContributorRole {

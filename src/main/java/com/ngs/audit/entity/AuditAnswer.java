@@ -32,20 +32,20 @@ public class AuditAnswer {
     @JoinColumn(name = "question_id", nullable = false)
     private Question question;
     
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "contributor_id", nullable = false)
-    private AuditContributor contributor;
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "contributor_id", nullable = false)
+//    private AuditContributor contributor;
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "selected_option_id")
     private QuestionOption selectedOption;
-    
-    
-    @Column(name = "score", nullable = false, precision = 5, scale = 2)
-    private BigDecimal score = BigDecimal.ZERO;
-    
-    @Column(name = "max_score", nullable = false, precision = 5, scale = 2)
-    private BigDecimal maxScore;
+
+
+//    @Column(name = "score", nullable = false, precision = 5, scale = 2)
+//    private BigDecimal score = BigDecimal.ZERO;
+
+//    @Column(name = "max_score", nullable = false, precision = 5, scale = 2)
+//    private BigDecimal maxScore;
     
     @CreationTimestamp
     @Column(name = "answered_at")
