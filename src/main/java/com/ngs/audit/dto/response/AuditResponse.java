@@ -14,6 +14,7 @@ public class AuditResponse {
     private String assessmentTypeName;
     private String team;
     private String teamLead;
+    private String contributors;
     private LocalDate interviewDate;
     private String auditStatus;
     private BigDecimal totalScore;

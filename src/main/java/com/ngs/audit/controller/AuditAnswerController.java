@@ -17,12 +17,25 @@ public class AuditAnswerController {
 
     private final AuditAnswerService auditAnswerService;
 
+    // Individual answer save
     @PostMapping("/{auditId}/answers")
     public ResponseEntity<AuditAnswerResponse> saveAuditAnswer(
             @PathVariable Long auditId, @RequestBody AuditAnswerRequest request) {
         request.setAuditId(auditId);
         AuditAnswerResponse response = auditAnswerService.saveAuditAnswer(request);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    // NEW: Bulk submit API
+    @PostMapping("/{auditId}/submit")
+    public ResponseEntity<List<AuditAnswerResponse>> submitAllAnswers(
+            @PathVariable Long auditId,
+            @RequestBody List<AuditAnswerRequest> answers) {
+        // Set auditId for each request
+        answers.forEach(answer -> answer.setAuditId(auditId));
+
+        List<AuditAnswerResponse> savedAnswers = auditAnswerService.saveAllAnswers(auditId, answers);
+        return new ResponseEntity<>(savedAnswers, HttpStatus.CREATED);
     }
 
     @GetMapping("/{auditId}/answers")

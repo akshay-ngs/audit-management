@@ -10,4 +10,5 @@ public class AuditCreateRequest {
     private String team;
     private String teamLead;
     private LocalDate interviewDate;
+    private String contributors;
 }

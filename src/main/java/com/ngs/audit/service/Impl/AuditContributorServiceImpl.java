@@ -26,7 +26,7 @@ public class AuditContributorServiceImpl implements AuditContributorService {
         Audit audit = auditRepo.findById(req.getAuditId())
                 .orElseThrow(() -> new ResourceNotFoundException("Audit not found"));
         AuditContributor contributor = new AuditContributor();
-        contributor.setAudit(audit);
+//        contributor.setAudit(audit);
         contributor.setContributorName(req.getContributorName());
         contributor.setContributorEmail(req.getContributorEmail());
         if (req.getRole() != null) {
@@ -38,7 +38,7 @@ public class AuditContributorServiceImpl implements AuditContributorService {
 
     @Override
     public List<AuditContributorResponse> getContributorsByAudit(Long auditId) {
-        List<AuditContributor> contributors = contributorRepo.findByAuditId(auditId);
+        List<AuditContributor> contributors = null; //contributorRepo.findByAuditId(auditId);
         return contributors.stream().map(this::mapToResponse).collect(Collectors.toList());
     }
 
@@ -70,7 +70,7 @@ public class AuditContributorServiceImpl implements AuditContributorService {
     private AuditContributorResponse mapToResponse(AuditContributor c) {
         AuditContributorResponse resp = new AuditContributorResponse();
         resp.setId(c.getId());
-        resp.setAuditId(c.getAudit().getId());
+//        resp.setAuditId(c.getAudit().getId());
         resp.setContributorName(c.getContributorName());
         resp.setContributorEmail(c.getContributorEmail());
         resp.setRole(c.getRole() != null ? c.getRole().name() : null);

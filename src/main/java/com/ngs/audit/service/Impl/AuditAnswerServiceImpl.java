@@ -6,9 +6,11 @@ import com.ngs.audit.entity.*;
 import com.ngs.audit.exception.ResourceNotFoundException;
 import com.ngs.audit.repository.*;
 import com.ngs.audit.service.AuditAnswerService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -28,18 +30,15 @@ public class AuditAnswerServiceImpl implements AuditAnswerService {
                 .orElseThrow(() -> new ResourceNotFoundException("Audit not found"));
         Question question = questionRepository.findById(request.getQuestionId())
                 .orElseThrow(() -> new ResourceNotFoundException("Question not found"));
-//        AuditContributor contributor = contributorRepository.findById(request.getContributorId())
-//                .orElseThrow(() -> new ResourceNotFoundException("Contributor not found"));
         QuestionOption option = null;
         if (request.getSelectedOptionId() != null) {
             option = optionRepository.findById(request.getSelectedOptionId())
                     .orElseThrow(() -> new ResourceNotFoundException("Option not found"));
         }
 
-        AuditAnswer answer = new AuditAnswer(); // For simplicity — for update, you'd fetch and update
+        AuditAnswer answer = new AuditAnswer();
         answer.setAudit(audit);
         answer.setQuestion(question);
-//        answer.setContributor(contributor);
         answer.setSelectedOption(option);
 //        answer.setScore(request.getScore());
 //        answer.setMaxScore(request.getMaxScore());
@@ -56,12 +55,45 @@ public class AuditAnswerServiceImpl implements AuditAnswerService {
         return answers.stream().map(this::mapToResponse).collect(Collectors.toList());
     }
 
+    // Bulk save method
+    @Override
+    @Transactional
+    public List<AuditAnswerResponse> saveAllAnswers(Long auditId, List<AuditAnswerRequest> requests) {
+        Audit audit = auditRepository.findById(auditId)
+                .orElseThrow(() -> new ResourceNotFoundException("Audit not found"));
+
+        List<AuditAnswer> answersToSave = new ArrayList<>();
+
+        for (AuditAnswerRequest request : requests) {
+            Question question = questionRepository.findById(request.getQuestionId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Question not found: " + request.getQuestionId()));
+
+            QuestionOption option = null;
+            if (request.getSelectedOptionId() != null) {
+                option = optionRepository.findById(request.getSelectedOptionId())
+                        .orElseThrow(() -> new ResourceNotFoundException("Option not found: " + request.getSelectedOptionId()));
+            }
+
+            AuditAnswer answer = new AuditAnswer();
+            answer.setAudit(audit);
+            answer.setQuestion(question);
+            answer.setSelectedOption(option);
+            answer.setAnswerText(request.getAnswerText());
+            answer.setNotes(request.getNotes());
+
+            answersToSave.add(answer);
+        }
+
+        List<AuditAnswer> savedAnswers = answerRepository.saveAll(answersToSave);
+
+        return savedAnswers.stream().map(this::mapToResponse).toList();
+    }
+
     private AuditAnswerResponse mapToResponse(AuditAnswer aa) {
         AuditAnswerResponse resp = new AuditAnswerResponse();
         resp.setId(aa.getId());
         resp.setAuditId(aa.getAudit().getId());
         resp.setQuestionId(aa.getQuestion().getId());
-//        resp.setContributorId(aa.getContributor().getId());
         resp.setSelectedOptionId(aa.getSelectedOption() != null ? aa.getSelectedOption().getId() : null);
 //        resp.setScore(aa.getScore());
 //        resp.setMaxScore(aa.getMaxScore());

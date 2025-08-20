@@ -45,6 +45,7 @@ public class AuditServiceImpl implements AuditService {
         audit.setTeamLead(request.getTeamLead());
         audit.setInterviewDate(request.getInterviewDate());
         audit.setAuditStatus(Audit.AuditStatus.DRAFT);
+        audit.setContributors(request.getContributors());
         Audit saved = auditRepository.save(audit);
         return mapToResponse(saved);
     }
@@ -91,6 +92,7 @@ public class AuditServiceImpl implements AuditService {
         resp.setTeam(audit.getTeam());
         resp.setTeamLead(audit.getTeamLead());
         resp.setInterviewDate(audit.getInterviewDate());
+        resp.setContributors(audit.getContributors());
         resp.setAuditStatus(audit.getAuditStatus().toString());
         resp.setTotalScore(audit.getTotalScore());
         resp.setMaxPossibleScore(audit.getMaxPossibleScore());

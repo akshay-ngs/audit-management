@@ -21,9 +21,9 @@ public class AuditContributor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @ManyToOne//(fetch = FetchType.LAZY)
-    @JoinColumn(name = "audit_id", nullable = false)
-    private Audit audit;
+//    @ManyToOne//(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "audit_id", nullable = false)
+//    private Audit audit;
     
     @Column(name = "contributor_name", nullable = false)
     private String contributorName;

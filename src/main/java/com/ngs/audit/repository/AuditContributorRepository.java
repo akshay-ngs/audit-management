@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface AuditContributorRepository extends JpaRepository<AuditContributor, Long> {
-    List<AuditContributor> findByAuditId(Long auditId);
+//    List<AuditContributor> findByAuditId(Long auditId);
 }

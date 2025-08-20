@@ -63,8 +63,8 @@ public class Audit {
     private LocalDateTime submittedAt;
     
     // Relationships
-    @OneToMany(mappedBy = "audit", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<AuditContributor> auditContributors;
+//    @OneToMany(mappedBy = "audit", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private String contributors;
     
     @OneToMany(mappedBy = "audit", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<AuditAnswer> auditAnswers;
